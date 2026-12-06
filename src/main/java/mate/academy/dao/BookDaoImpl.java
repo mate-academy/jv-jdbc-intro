@@ -30,7 +30,7 @@ public class BookDaoImpl implements BookDao {
 
             try (ResultSet resultSet = statement.getGeneratedKeys()) {
                 if (resultSet.next()) {
-                    book.setId(resultSet.getLong(1));
+                    book.setId(resultSet.getObject("id", Long.class));
                 } else {
                     throw new SQLException("Creating book failed, no ID obtained.");
                 }
